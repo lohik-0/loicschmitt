@@ -3,15 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Loïc Schmitt — Portfolio</title>
+  <title>Loïc Schmitt — Présentation Portfolio</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --text: #111315;
-      --muted: #5c6470;
-      --line: #e5e7eb;
-      --accent: #0f766e;
-      --max: 760px;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #526071;
+      --line: rgba(15, 23, 42, 0.08);
+      --blue: #2563eb;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --coral: #e11d48;
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
     }
 
     * { box-sizing: border-box; }
@@ -19,382 +25,524 @@
 
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(13, 148, 136, 0.12), transparent 38%),
+        radial-gradient(circle at 75% 88%, rgba(217, 119, 6, 0.10), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
 
-    .wrap {
+    .page {
       width: 100%;
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 22px;
+      padding: 20px clamp(16px, 3vw, 44px) 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    /* Barre haute épurée (style éditorial + FR/EN) */
+    /* Barre flottante plein écran */
     header {
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .topbar {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 12px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      position: sticky;
+      top: 14px;
+      z-index: 20;
     }
 
     .brand {
-      font-weight: 600;
-      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    .right-nav {
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+    }
+
+    .nav {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 18px;
+      gap: 8px;
+    }
+
+    .nav a {
+      padding: 7px 14px;
+      border-radius: 999px;
       font-size: 0.92rem;
       color: var(--muted);
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .right-nav a:hover { color: var(--text); }
+    .nav a:hover {
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--ink);
+    }
 
     .lang {
       display: inline-flex;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      overflow: hidden;
-      font-size: 0.8rem;
-      font-weight: 600;
+      background: #eef2f7;
+      padding: 3px;
+      border-radius: 999px;
     }
 
     .lang button {
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 4px 8px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
       cursor: pointer;
     }
 
     .lang button[aria-pressed="true"] {
-      background: var(--text);
-      color: #ffffff;
+      background: var(--ink);
+      color: #fff;
     }
 
-    /* Hero minimaliste */
-    .hero {
-      padding: 56px 0 40px;
-      border-bottom: 1px solid var(--line);
+    /* Slide / Hero Bento plein écran */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      min-height: calc(100vh - 120px);
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: clamp(24px, 3.2vw, 44px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.04);
+    }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      background:
+        linear-gradient(135deg, #ffffff 0%, #eff6ff 58%, #f0fdfa 100%);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--blue);
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2.1rem, 5vw, 3rem);
-      line-height: 1.08;
+      margin: 14px 0 12px;
+      font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .hero-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .kpi-card {
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-blue { background: linear-gradient(145deg, #1d4ed8, #0ea5e9); }
+    .kpi-warm { background: linear-gradient(145deg, #0f766e, #10b981); }
+
+    .kpi-num {
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 800;
       letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .kpi-label { opacity: 0.92; font-size: 0.98rem; }
+
+    /* Sections Bento */
+    .section-band {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: clamp(24px, 3vw, 38px);
+    }
+
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: #f1f5f9;
+      color: var(--ink);
+    }
+
+    .bento-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .bento-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .tile {
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tile.accent-blue { background: #eff6ff; border-color: rgba(37, 99, 235, 0.18); }
+    .tile.accent-teal { background: #f0fdfa; border-color: rgba(13, 148, 136, 0.2); }
+    .tile.accent-amber { background: #fffbeb; border-color: rgba(217, 119, 6, 0.22); }
+    .tile.accent-rose { background: #fff1f2; border-color: rgba(225, 29, 72, 0.18); }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
       font-weight: 700;
     }
 
-    .hero-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px 18px;
-      margin-bottom: 18px;
-      color: var(--muted);
-      font-size: 1rem;
+    .tag-chip {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--line);
     }
 
-    .mail-link {
-      color: var(--accent);
-      font-weight: 500;
-      border-bottom: 1px solid transparent;
-    }
-    .mail-link:hover { border-bottom-color: var(--accent); }
-
-    .lead {
-      margin: 0 0 24px;
-      max-width: 62ch;
-      color: var(--text);
-      font-size: 1.04rem;
-    }
-
-    .meta-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    .meta-links a {
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 2px;
-    }
-    .meta-links a:hover { color: var(--text); border-bottom-color: var(--text); }
-
-    /* Sections à filets fins (antéchronologique, zéro carte lourde) */
-    section {
-      padding: 40px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    section:last-of-type { border-bottom: none; }
-
-    h2 {
-      margin: 0 0 22px;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .item {
-      padding: 18px 0;
-      border-top: 1px solid var(--line);
-    }
-    .item:first-of-type { border-top: 0; padding-top: 0; }
-
-    .item-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 6px 16px;
-      margin-bottom: 6px;
-    }
-
-    .item-title { font-weight: 600; font-size: 1.04rem; }
-    .item-date { color: var(--muted); font-size: 0.9rem; }
-
-    .item p {
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .item ul {
+    .tile h3 {
       margin: 0;
-      padding-left: 18px;
-      font-size: 0.94rem;
-      color: var(--text);
-    }
-    .item li { margin-bottom: 3px; }
-
-    .stack {
-      margin-top: 8px;
-      font-size: 0.86rem;
-      color: var(--accent);
-      font-weight: 500;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
     }
 
-    .skills-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px 28px;
+    .tile p { margin: 0; color: var(--muted); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
     }
 
-    .skills-list strong {
-      display: block;
-      font-size: 0.94rem;
-      margin-bottom: 4px;
+    .chips span {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
     }
 
-    .skills-list span {
-      color: var(--muted);
-      font-size: 0.93rem;
+    .collab-banner {
+      border-radius: var(--radius-xl);
+      padding: clamp(26px, 3.2vw, 40px);
+      background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
+
+    .collab-banner p { margin: 6px 0 0; color: rgba(255, 255, 255, 0.85); max-width: 62ch; }
 
     footer {
-      padding: 28px 0 48px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.88rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px;
+      padding: 8px 12px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
-    @media (max-width: 640px) {
-      .hero { padding: 40px 0 30px; }
-      .skills-list { grid-template-columns: 1fr; }
-      .right-nav { gap: 12px; }
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; min-height: auto; }
+      .hero-side { grid-template-rows: auto; grid-template-columns: 1fr 1fr; }
+      .bento-3 { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      header { border-radius: 24px; }
+      .hero-side, .bento-3, .bento-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap topbar">
-      <a class="brand" href="#top">Loïc Schmitt</a>
-      <div class="right-nav">
-        <a href="#experience" data-i18n="nav_exp">Expérience</a>
-        <a href="#projects" data-i18n="nav_proj">Projets</a>
+  <div class="page">
+    <header>
+      <a class="brand" href="#top"><span class="dot"></span>Loïc Schmitt</a>
+      <nav class="nav" aria-label="Navigation">
+        <a href="#experience" data-i18n="nav_exp">Parcours</a>
+        <a href="#projets" data-i18n="nav_proj">Projets</a>
         <a href="#skills" data-i18n="nav_skills">Compétences</a>
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-lang="fr" aria-pressed="true">FR</button>
-          <button type="button" data-lang="en" aria-pressed="false">EN</button>
-        </div>
+        <a href="#contact" data-i18n="nav_contact">Rencontre</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Langue">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="top" class="wrap">
-    <section class="hero">
-      <h1>Loïc Schmitt.</h1>
-      <div class="hero-line">
-        <span data-i18n="role">ECE Paris • ING4 Systèmes Embarqués</span>
-        <a class="mail-link" href="mailto:[email@exemple.fr]">[email@exemple.fr]</a>
-      </div>
-      <p class="lead" data-i18n="lead">
-        Recherche d’un stage technique ING4 (70–80 jours ouvrés, 19 avril – 10 mai 2027) en MedTech / dispositifs médicaux ou électronique embarquée : schéma, PCB, firmware et validation terrain.
-      </p>
-      <div class="meta-links">
-        <a href="[URL_CV_PDF]" target="_blank" rel="noreferrer" data-i18n="cv">CV PDF</a>
-        <a href="[URL_LINKEDIN]" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="[URL_GITHUB]" target="_blank" rel="noreferrer">GitHub</a>
-      </div>
-    </section>
-
-    <section id="experience">
-      <h2 data-i18n="sec_exp">Expérience (antéchronologique)</h2>
-
-      <article class="item">
-        <div class="item-head">
-          <span class="item-title" data-i18n="exp1_title">Würth Elektronik ICS — Stage ING3 (hors NDA)</span>
-          <span class="item-date" data-i18n="exp1_date">5 semaines • Ittenheim</span>
+    <main id="top" class="page" style="padding:0;">
+      <section class="hero-grid">
+        <div class="panel hero-main">
+          <div>
+            <span class="pill" data-i18n="pill">ECE Paris • ING4 Systèmes Embarqués</span>
+            <h1>Loïc Schmitt</h1>
+            <p class="subtitle" data-i18n="subtitle">
+              Présentation orientée terrain : électronique embarquée, PCB, firmware et démonstrateurs. En recherche de stage technique ING4 (MedTech / dispositifs médicaux ou électronique).
+            </p>
+          </div>
+          <div class="cta-row">
+            <a class="btn primary" href="mailto:[email@exemple.fr]" data-i18n="cta_mail">Échanger / Entretien</a>
+            <a class="btn" href="[URL_CV_PDF]" target="_blank" rel="noreferrer">CV PDF</a>
+            <a class="btn" href="[URL_LINKEDIN]" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="btn" href="[URL_GITHUB]" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
         </div>
-        <p data-i18n="exp1_desc">Analyse d’architecture électrique et électronique d’une chargeuse sur pneus pour intégrer un module de distribution de puissance et préparer la refonte des faisceaux.</p>
-        <ul>
-          <li data-i18n="exp1_b1">Contribution : travail en autonomie sur le démonstrateur technique, logique bus CAN et capteurs.</li>
-          <li data-i18n="exp1_b2">Confidentialité : aucun schéma, fichier ou métrique interne non autorisée n’est publié.</li>
-        </ul>
-        <div class="stack">CAN • Architecture véhicule • Faisceaux • Intégration</div>
-      </article>
-    </section>
 
-    <section id="projects">
-      <h2 data-i18n="sec_proj">Projets sélectionnés</h2>
-
-      <article class="item">
-        <div class="item-head">
-          <span class="item-title">Sign2Text</span>
-          <span class="item-date" data-i18n="p1_date">Projet de groupe (7 pers.)</span>
+        <div class="hero-side">
+          <div class="kpi-card kpi-blue">
+            <span class="tag-chip" style="color:var(--ink);width:fit-content;" data-i18n="kpi1_tag">Format ECE</span>
+            <div>
+              <div class="kpi-num">70–80 j</div>
+              <div class="kpi-label" data-i18n="kpi1_lbl">Stage ING4 • Fenêtre printemps/été 2027</div>
+            </div>
+          </div>
+          <div class="kpi-card kpi-warm">
+            <span class="tag-chip" style="color:var(--ink);width:fit-content;" data-i18n="kpi2_tag">Preuve terrain</span>
+            <div>
+              <div class="kpi-num">5 sem.</div>
+              <div class="kpi-label" data-i18n="kpi2_lbl">Würth Elektronik ICS • Démonstrateur &amp; CAN</div>
+            </div>
+          </div>
         </div>
-        <p data-i18n="p1_desc">Prototype de gant orienté traduction gestuelle embarquée et coordination inter-majeures.</p>
-        <ul>
-          <li data-i18n="p1_b1">[À compléter : rôle précis, capteurs, prétraitement et preuve/démo].</li>
-        </ul>
-        <div class="stack">Capteurs • Intégration • Embedded</div>
-      </article>
+      </section>
 
-      <article class="item">
-        <div class="item-head">
-          <span class="item-title" data-i18n="p2_title">CDR 2027 — Robot suiveur de ligne</span>
-          <span class="item-date" data-i18n="p2_date">Association</span>
+      <section id="experience" class="section-band">
+        <div class="section-top">
+          <span class="section-badge" data-i18n="sec_exp">Expériences (antéchronologique)</span>
+          <span style="color:var(--muted);font-size:0.92rem;" data-i18n="exp_note">Mois, périmètre &amp; vulgarisation</span>
         </div>
-        <p data-i18n="p2_desc">Firmware, lecture capteurs et mise au point sur piste.</p>
-        <ul>
-          <li data-i18n="p2_b1">[À compléter : réglages d’asservissement, debug terrain et résultats].</li>
-        </ul>
-        <div class="stack">STM32 • C • Asservissement</div>
-      </article>
-
-      <article class="item">
-        <div class="item-head">
-          <span class="item-title" data-i18n="p3_title">Rover autonome &amp; radiocommande</span>
-          <span class="item-date" data-i18n="p3_date">Projet Majeure</span>
+        <div class="bento-2">
+          <div class="tile accent-teal">
+            <div class="tile-top">
+              <span class="tag-chip">ING3 • [Mois–Mois AAAA]</span>
+              <span>Hors NDA</span>
+            </div>
+            <h3>Würth Elektronik ICS</h3>
+            <p data-i18n="exp1_txt">
+              Travail sur démonstrateur technique, logique CAN, capteurs et prise de parole devant l’équipe et l’ensemble du site.
+            </p>
+            <div class="chips"><span>CAN</span><span>Démonstrateur</span><span>Pitch technique</span></div>
+          </div>
+          <div class="tile accent-amber">
+            <div class="tile-top">
+              <span class="tag-chip">[Mois–Mois AAAA]</span>
+              <span data-i18n="exp2_role">Autres expériences</span>
+            </div>
+            <h3 data-i18n="exp2_title">[Job d’été / Mission / Bénévolat]</h3>
+            <p data-i18n="exp2_txt">
+              À compléter avec tes mois exacts, ton savoir-être et la preuve de fiabilité en équipe.
+            </p>
+            <div class="chips"><span>Fiabilité</span><span>Autonomie</span><span>Collectif</span></div>
+          </div>
         </div>
-        <p data-i18n="p3_desc">Radiocommande, intégration LiDAR/capteurs et chaîne d’arrêt d’urgence.</p>
-        <ul>
-          <li data-i18n="p3_b1">[À compléter : schéma bloc, capture PCB ou dépôt].</li>
-        </ul>
-        <div class="stack">Schématique • PCB • Sécurité</div>
-      </article>
-    </section>
+      </section>
 
-    <section id="skills">
-      <h2 data-i18n="sec_skills">Compétences</h2>
-      <div class="skills-list">
+      <section id="projets" class="section-band">
+        <div class="section-top">
+          <span class="section-badge" data-i18n="sec_proj">Projets &amp; réalisations</span>
+          <span style="color:var(--muted);font-size:0.92rem;" data-i18n="proj_note">PPE, Majeure, Associatif</span>
+        </div>
+        <div class="bento-3">
+          <div class="tile accent-blue">
+            <div class="tile-top"><span class="tag-chip">7 pers.</span><span>Inter-majeures</span></div>
+            <h3>Sign2Text</h3>
+            <p data-i18n="p1_txt">Gant orienté traduction gestuelle embarquée, intégration capteurs et coordination.</p>
+            <div class="chips"><span>Capteurs</span><span>Prototypage</span><span>[Lien démo]</span></div>
+          </div>
+          <div class="tile accent-rose">
+            <div class="tile-top"><span class="tag-chip">CDR 2027</span><span>STM32</span></div>
+            <h3 data-i18n="p2_title">Robot suiveur</h3>
+            <p data-i18n="p2_txt">Firmware, asservissement et réglages piste en conditions réelles.</p>
+            <div class="chips"><span>C embarqué</span><span>PID</span><span>Debug</span></div>
+          </div>
+          <div class="tile accent-teal">
+            <div class="tile-top"><span class="tag-chip">Majeure</span><span>PCB &amp; Sécu</span></div>
+            <h3 data-i18n="p3_title">Rover autonome</h3>
+            <p data-i18n="p3_txt">Radiocommande, capteurs/LiDAR et chaîne d’arrêt d’urgence.</p>
+            <div class="chips"><span>Schématique</span><span>PCB</span><span>Validation</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section-band">
+        <div class="section-top">
+          <span class="section-badge" data-i18n="sec_skills">Savoirs, savoir-faire &amp; outils</span>
+        </div>
+        <div class="bento-3">
+          <div class="tile">
+            <h3 data-i18n="s1_t">Bas niveau &amp; MCU</h3>
+            <p>C avancé, assembleur, STM32, ESP32, VHDL / FPGA.</p>
+            <div class="chips"><span>Firmware</span><span>Temps réel</span></div>
+          </div>
+          <div class="tile">
+            <h3 data-i18n="s2_t">Électronique &amp; CAO</h3>
+            <p>Schéma, PCB, CAN, I2C, SPI, UART, SolidWorks / Fusion 360.</p>
+            <div class="chips"><span>EDA</span><span>Méca</span></div>
+          </div>
+          <div class="tile">
+            <h3 data-i18n="s3_t">Banc &amp; communication</h3>
+            <p>Oscilloscope, analyseur logique, Git, vulgarisation multi-publics.</p>
+            <div class="chips"><span>Tests</span><span>Présentation</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="collab-banner">
         <div>
-          <strong data-i18n="s1_t">Microcontrôleurs &amp; bas niveau</strong>
-          <span>C avancé, assembleur, STM32, ESP32, VHDL / FPGA</span>
+          <span class="pill" style="background:rgba(255,255,255,0.16);color:#fff;" data-i18n="nous_tag">Collaboration gagnant-gagnant</span>
+          <h2 style="margin:12px 0 0;font-size:clamp(1.5rem,2.6vw,2.2rem);" data-i18n="nous_title">Construisons vos prochains prototypes</h2>
+          <p data-i18n="nous_txt">
+            J’apporte rigueur de test, polyvalence matériel/logiciel et clarté de restitution. Disponible pour un échange ou un entretien.
+          </p>
         </div>
-        <div>
-          <strong data-i18n="s2_t">Électronique &amp; CAO</strong>
-          <span>Schéma, PCB, CAN, I2C, SPI, UART, SolidWorks / Fusion 360</span>
-        </div>
-        <div>
-          <strong data-i18n="s3_t">Mesure &amp; debug</strong>
-          <span>Oscilloscope, analyseur logique, tests sur cible</span>
-        </div>
-        <div>
-          <strong data-i18n="s4_t">Organisation</strong>
-          <span>Git, documentation technique, [À compléter : langues / mobilité]</span>
-        </div>
-      </div>
-    </section>
-  </main>
+        <a class="btn" style="color:var(--ink);" href="mailto:[email@exemple.fr]" data-i18n="cta_mail">Échanger / Entretien</a>
+      </section>
+    </main>
 
-  <footer class="wrap">
-    <span>[À compléter : Ville / Mobilité]</span>
-    <span data-i18n="foot_nda">Hors données confidentielles / NDA</span>
-  </footer>
+    <footer>
+      <span>Loïc Schmitt • [Ville / Mobilité] • [email@exemple.fr]</span>
+      <span data-i18n="foot_nda">Aucune donnée confidentielle / NDA publiée</span>
+    </footer>
+  </div>
 
   <script>
-    const dict = {
-      en: {
-        nav_exp: "Experience",
-        nav_proj: "Projects",
-        nav_skills: "Skills",
-        role: "ECE Paris • ING4 Embedded Systems",
-        lead: "Seeking an ING4 technical internship (70–80 working days, April 19 – May 10, 2027 start) in MedTech / medical devices or embedded electronics: schematics, PCB, firmware, and bench validation.",
-        cv: "CV PDF",
-        sec_exp: "Experience (reverse chronological)",
-        sec_proj: "Selected projects",
-        sec_skills: "Skills",
-        exp1_title: "Würth Elektronik ICS — ING3 Internship (non-NDA)",
-        exp1_date: "5 weeks • Ittenheim",
-        exp1_desc: "Electrical/electronic architecture analysis on a wheel loader to integrate a power distribution module and prepare harness updates.",
-        exp1_b1: "Contribution: autonomous work on the technical demonstrator, CAN bus logic, and sensors.",
-        exp1_b2: "Confidentiality: no internal schematics, files, or unauthorized metrics are published.",
-        p1_date: "Team project (7 people)",
-        p1_desc: "Glove prototype focused on embedded gesture translation and cross-major integration.",
-        p1_b1: "[To complete: exact role, sensors, preprocessing, demo/link].",
-        p2_title: "CDR 2027 — Line-following robot",
-        p2_date: "Student club",
-        p2_desc: "Firmware, sensor acquisition, and track tuning.",
-        p2_b1: "[To complete: control tuning, debugging notes, outcomes].",
-        p3_title: "Autonomous rover & radio control",
-        p3_date: "Major project",
-        p3_desc: "Radio link, LiDAR/sensor integration, and emergency stop path.",
-        p3_b1: "[To complete: block diagram, PCB snapshot, or repo].",
-        s1_t: "MCUs & low-level",
-        s2_t: "Electronics & CAD",
-        s3_t: "Test & debug",
-        s4_t: "Workflow",
-        foot_nda: "No confidential / NDA data published"
-      }
+    const en = {
+      nav_exp: "Experience", nav_proj: "Projects", nav_skills: "Skills", nav_contact: "Meet",
+      pill: "ECE Paris • ING4 Embedded Systems",
+      subtitle: "Visual presentation focused on real hardware: embedded electronics, PCB, firmware, and demos. Looking for an ING4 technical internship (MedTech / medical devices or electronics).",
+      cta_mail: "Book a chat",
+      kpi1_tag: "ECE Format", kpi1_lbl: "ING4 Internship • Spring/Summer 2027",
+      kpi2_tag: "Field proof", kpi2_lbl: "Würth Elektronik ICS • Demo & CAN",
+      sec_exp: "Experience (reverse chronological)", exp_note: "Months, scope & communication",
+      exp1_txt: "Technical demonstrator, CAN logic, sensors, and presentations to engineering teams and site-wide meetings.",
+      exp2_role: "Other roles", exp2_title: "[Summer job / Mission / Volunteering]",
+      exp2_txt: "Add exact months, work ethic, and team reliability proof.",
+      sec_proj: "Projects & deliverables", proj_note: "PPE, Major, Student club",
+      p1_txt: "Glove for embedded gesture translation, sensor integration, and cross-team work.",
+      p2_title: "Line-following robot", p2_txt: "Firmware, control tuning, and track testing.",
+      p3_title: "Autonomous rover", p3_txt: "Radio control, LiDAR/sensors, and emergency stop path.",
+      sec_skills: "Knowledge, skills & tooling",
+      s1_t: "Low-level & MCU", s2_t: "Electronics & CAD", s3_t: "Bench & comms",
+      nous_tag: "Win-win collaboration", nous_title: "Let’s build reliable hardware",
+      nous_txt: "I bring test discipline, hardware/software versatility, and clear technical storytelling. Open to an interview.",
+      foot_nda: "No confidential / NDA data published"
     };
-
-    const frBackup = {};
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      frBackup[el.dataset.i18n] = el.textContent;
-    });
-
-    const buttons = document.querySelectorAll(".lang button");
-    buttons.forEach(btn => {
+    const fr = {};
+    document.querySelectorAll("[data-i18n]").forEach(el => fr[el.dataset.i18n] = el.textContent);
+    document.querySelectorAll(".lang button").forEach(btn => {
       btn.addEventListener("click", () => {
         const lang = btn.dataset.lang;
         document.documentElement.lang = lang;
-        buttons.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
         document.querySelectorAll("[data-i18n]").forEach(el => {
-          const key = el.dataset.i18n;
-          el.textContent = lang === "en" && dict.en[key] ? dict.en[key] : frBackup[key];
+          el.textContent = lang === "en" && en[el.dataset.i18n] ? en[el.dataset.i18n] : fr[el.dataset.i18n];
         });
       });
     });
