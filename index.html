@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>[Prénom NOM] — Portfolio Systèmes Embarqués (ECE ING4)</title>
+  <style>
+    :root {
+      --bg: #0b1116;
+      --panel: #121b22;
+      --text: #e8eef2;
+      --muted: #9fb0bd;
+      --accent: #14b8a6;
+      --border: #22313d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 72px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 8px; font-size: 2rem; }
+    .sub { color: var(--muted); max-width: 640px; margin: 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      color: var(--text); text-decoration: none; padding: 9px 14px;
+      border: 1px solid var(--border); border-radius: 8px; background: var(--panel);
+      font-size: 0.92rem;
+    }
+    .btn.primary { background: var(--accent); color: #05201d; border-color: transparent; font-weight: 600; }
+    h2 { margin: 40px 0 14px; font-size: 1.3rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.88rem;
+    }
+    .filter.active { background: var(--panel); color: var(--text); border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h3 { margin: 0; font-size: 1.08rem; }
+    .meta { color: var(--accent); font-size: 0.82rem; font-weight: 600; }
+    ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.93rem; }
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .box strong { display: block; margin-bottom: 6px; }
+    footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 18px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="meta">ECE Paris — Majeure Systèmes Embarqués (ING4)</div>
+        <h1>[Prénom NOM]</h1>
+        <p class="sub">
+          Étudiant ingénieur orienté cycle complet (schéma, PCB, firmware, debug terrain).
+          Recherche un stage technique ING4 (70–80 jours ouvrés, avr.–août 2027) en
+          <strong>médical / MedTech</strong> (robotique, capteurs, instrumentation) ou <strong>électronique embarquée</strong>.
+        </p>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="mailto:[email@exemple.fr]">Contact</a>
+        <a class="btn" href="[URL_CV_PDF]" target="_blank" rel="noreferrer">CV PDF</a>
+        <a class="btn" href="[URL_LINKEDIN]" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="btn" href="[URL_GITHUB]" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </header>
+
+    <h2>Projets &amp; réalisations</h2>
+    <div class="filters" role="group" aria-label="Filtrer les projets">
+      <button class="filter active" data-filter="all">Tous</button>
+      <button class="filter" data-filter="embedded">Embarqué &amp; PCB</button>
+      <button class="filter" data-filter="robotics">Robotique &amp; IA</button>
+      <button class="filter" data-filter="exp">Expérience</button>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-cat="robotics">
+        <div class="meta">Projet de groupe (7 personnes)</div>
+        <h3>Sign2Text — Gant traducteur LSF</h3>
+        <ul>
+          <li><strong>Problème :</strong> [À compléter : traduction gestuelle embarquée / latence cible].</li>
+          <li><strong>Approche :</strong> acquisition capteurs, prétraitement, intégration inter-majeures.</li>
+          <li><strong>Preuves :</strong> [À compléter : lien repo / démo / photo prototype].</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="embedded robotics">
+        <div class="meta">STM32 • Association</div>
+        <h3>CDR 2027 — Robot suiveur de ligne</h3>
+        <ul>
+          <li><strong>Approche :</strong> développement firmware STM32, asservissement, tests piste.</li>
+          <li><strong>Debug :</strong> [À compléter : réglages capteurs / robustesse / chronos].</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="embedded">
+        <div class="meta">Schéma • PCB • Capteurs</div>
+        <h3>Rover autonome &amp; radiocommande</h3>
+        <ul>
+          <li><strong>Approche :</strong> conception radiocommande (PCB), intégration LiDAR &amp; capteurs, arrêt d'urgence matériel/logiciel.</li>
+          <li><strong>Preuves :</strong> [À compléter : capture KiCad/Proteus + schéma bloc].</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="robotics">
+        <div class="meta">Asservissement</div>
+        <h3>Draw Robot — Régulation PID</h3>
+        <ul>
+          <li><strong>Approche :</strong> boucle de commande, calibration mécanique, validation tracé.</li>
+          <li><strong>Limites :</strong> [À compléter : jeu mécanique / corrections apportées].</li>
+        </ul>
+      </article>
+
+      <article class="card" data-cat="exp">
+        <div class="meta">Stage ING3 (5 semaines) — Hors NDA</div>
+        <h3>Würth Elektronik — Intégration &amp; bus</h3>
+        <ul>
+          <li><strong>Contexte :</strong> approche bus CAN, capteurs, électrovannes et logique faisceaux.</li>
+          <li><strong>Limite :</strong> détails internes non publiés par confidentialité.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h2>Compétences par usage</h2>
+    <div class="skills">
+      <div class="box"><strong>Microcontrôleurs &amp; bas niveau</strong>C avancé, assembleur, STM32, ESP32, VHDL / FPGA</div>
+      <div class="box"><strong>CAO &amp; électronique</strong>KiCad / Proteus, SolidWorks / Fusion 360, CAN, I2C, SPI, UART</div>
+      <div class="box"><strong>Terrain &amp; outils</strong>Git, oscillo/analyseur logique, [À compléter : atelier / usinage]</div>
+    </div>
+
+    <footer>
+      [À compléter : Ville / Mobilité] • Disponible pour stage ING4 (70–80 jours ouvrés)[cite: 1, 2].
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(c => {
+          const cats = (c.dataset.cat || '').split(' ');
+          c.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
