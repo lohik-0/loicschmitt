@@ -3,159 +3,478 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>[Prénom NOM] — Portfolio Systèmes Embarqués (ECE ING4)</title>
+  <title>Loïc Schmitt — Portfolio Systèmes Embarqués (ECE ING4)</title>
   <style>
     :root {
-      --bg: #0b1116;
-      --panel: #121b22;
-      --text: #e8eef2;
-      --muted: #9fb0bd;
-      --accent: #14b8a6;
-      --border: #22313d;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --radius: 12px;
+      --max: 960px;
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 72px; }
+
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Barre de navigation simple */
     header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px;
-      padding-bottom: 24px; border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
-    h1 { margin: 0 0 8px; font-size: 2rem; }
-    .sub { color: var(--muted); max-width: 640px; margin: 0; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      outline: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      margin: 0 0 22px;
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     .btn {
-      color: var(--text); text-decoration: none; padding: 9px 14px;
-      border: 1px solid var(--border); border-radius: 8px; background: var(--panel);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover { border-color: #94a3b8; background: var(--surface-alt); }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn.primary:hover { background: #115e59; border-color: #115e59; }
+
+    /* Sections */
+    section { padding: 44px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-note {
+      margin: 0;
+      color: var(--muted);
       font-size: 0.92rem;
     }
-    .btn.primary { background: var(--accent); color: #05201d; border-color: transparent; font-weight: 600; }
-    h2 { margin: 40px 0 14px; font-size: 1.3rem; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .filter {
-      background: transparent; color: var(--muted); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.88rem;
+
+    /* Filtres */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
     }
-    .filter.active { background: var(--panel); color: var(--text); border-color: var(--accent); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    /* Grilles */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
     .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .card h3 { margin: 0; font-size: 1.08rem; }
-    .meta { color: var(--accent); font-size: 0.82rem; font-weight: 600; }
-    ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.93rem; }
-    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .box strong { display: block; margin-bottom: 6px; }
-    footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 18px; }
+
+    .card-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .details {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .details li { margin-bottom: 4px; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      background: var(--surface-alt);
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Compétences & Infos clés */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .info-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
     .hidden { display: none; }
+
+    @media (max-width: 780px) {
+      .grid, .grid-3 { grid-template-columns: 1fr; }
+      .hero { padding: 36px 0 28px; }
+    }
+
+    @media (max-width: 560px) {
+      .nav { flex-direction: column; align-items: flex-start; padding: 10px 0; }
+      .nav-links { gap: 12px; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <div class="meta">ECE Paris — Majeure Systèmes Embarqués (ING4)</div>
-        <h1>[Prénom NOM]</h1>
-        <p class="sub">
-          Étudiant ingénieur orienté cycle complet (schéma, PCB, firmware, debug terrain).
-          Recherche un stage technique ING4 (70–80 jours ouvrés, avr.–août 2027) en
-          <strong>médical / MedTech</strong> (robotique, capteurs, instrumentation) ou <strong>électronique embarquée</strong>.
-        </p>
-      </div>
-      <div class="links">
-        <a class="btn primary" href="mailto:[email@exemple.fr]">Contact</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">Loïc Schmitt</a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#competences">Compétences</a>
+        <a href="#stage">Stage ING4</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <span class="tag">ECE Paris • ING4 Systèmes Embarqués</span>
+      <h1>Électronique embarquée, PCB &amp; robotique</h1>
+      <p class="lead">
+        Étudiant ingénieur orienté cycle complet (schéma, routage PCB, firmware, tests et debug).
+        Je recherche un stage technique ING4 (70–80 jours ouvrés, avr.–août 2027) en
+        <strong>MedTech / dispositifs médicaux</strong> ou en <strong>électronique embarquée</strong>.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:[email@exemple.fr]">Me contacter</a>
         <a class="btn" href="[URL_CV_PDF]" target="_blank" rel="noreferrer">CV PDF</a>
         <a class="btn" href="[URL_LINKEDIN]" target="_blank" rel="noreferrer">LinkedIn</a>
         <a class="btn" href="[URL_GITHUB]" target="_blank" rel="noreferrer">GitHub</a>
       </div>
-    </header>
+    </section>
 
-    <h2>Projets &amp; réalisations</h2>
-    <div class="filters" role="group" aria-label="Filtrer les projets">
-      <button class="filter active" data-filter="all">Tous</button>
-      <button class="filter" data-filter="embedded">Embarqué &amp; PCB</button>
-      <button class="filter" data-filter="robotics">Robotique &amp; IA</button>
-      <button class="filter" data-filter="exp">Expérience</button>
-    </div>
+    <section id="projets">
+      <div class="section-head">
+        <h2>Projets &amp; expérience</h2>
+        <p class="section-note">Sélection de réalisations (hors données confidentielles)</p>
+      </div>
 
-    <div class="grid">
-      <article class="card" data-cat="robotics">
-        <div class="meta">Projet de groupe (7 personnes)</div>
-        <h3>Sign2Text — Gant traducteur LSF</h3>
-        <ul>
-          <li><strong>Problème :</strong> [À compléter : traduction gestuelle embarquée / latence cible].</li>
-          <li><strong>Approche :</strong> acquisition capteurs, prétraitement, intégration inter-majeures.</li>
-          <li><strong>Preuves :</strong> [À compléter : lien repo / démo / photo prototype].</li>
-        </ul>
-      </article>
+      <div class="filters" role="group" aria-label="Filtrer les projets">
+        <button class="filter-btn" data-filter="all" aria-pressed="true">Tous</button>
+        <button class="filter-btn" data-filter="pcb" aria-pressed="false">Électronique &amp; PCB</button>
+        <button class="filter-btn" data-filter="robotique" aria-pressed="false">Robotique &amp; Firmware</button>
+        <button class="filter-btn" data-filter="exp" aria-pressed="false">Stage</button>
+      </div>
 
-      <article class="card" data-cat="embedded robotics">
-        <div class="meta">STM32 • Association</div>
-        <h3>CDR 2027 — Robot suiveur de ligne</h3>
-        <ul>
-          <li><strong>Approche :</strong> développement firmware STM32, asservissement, tests piste.</li>
-          <li><strong>Debug :</strong> [À compléter : réglages capteurs / robustesse / chronos].</li>
-        </ul>
-      </article>
+      <div class="grid">
+        <article class="card" data-cats="robotique pcb">
+          <div class="card-meta">Projet pluridisciplinaire (7 personnes)</div>
+          <h3>Sign2Text — Prototype de gant LSF</h3>
+          <p>Traduction gestuelle embarquée avec coordination inter-majeures.</p>
+          <ul class="details">
+            <li><strong>Rôle :</strong> [À compléter : acquisition capteurs / intégration / tests].</li>
+            <li><strong>Preuve :</strong> [À compléter : photo prototype, lien démo ou dépôt].</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Capteurs</span>
+            <span class="chip">Intégration</span>
+            <span class="chip">Travail d'équipe</span>
+          </div>
+        </article>
 
-      <article class="card" data-cat="embedded">
-        <div class="meta">Schéma • PCB • Capteurs</div>
-        <h3>Rover autonome &amp; radiocommande</h3>
-        <ul>
-          <li><strong>Approche :</strong> conception radiocommande (PCB), intégration LiDAR &amp; capteurs, arrêt d'urgence matériel/logiciel.</li>
-          <li><strong>Preuves :</strong> [À compléter : capture KiCad/Proteus + schéma bloc].</li>
-        </ul>
-      </article>
+        <article class="card" data-cats="robotique">
+          <div class="card-meta">Association • CDR 2027</div>
+          <h3>Robot suiveur de ligne (STM32)</h3>
+          <p>Développement firmware, lecture capteurs et mise au point sur piste.</p>
+          <ul class="details">
+            <li><strong>Debug :</strong> [À compléter : réglages, robustesse, résultats].</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">STM32</span>
+            <span class="chip">C embarqué</span>
+            <span class="chip">Asservissement</span>
+          </div>
+        </article>
 
-      <article class="card" data-cat="robotics">
-        <div class="meta">Asservissement</div>
-        <h3>Draw Robot — Régulation PID</h3>
-        <ul>
-          <li><strong>Approche :</strong> boucle de commande, calibration mécanique, validation tracé.</li>
-          <li><strong>Limites :</strong> [À compléter : jeu mécanique / corrections apportées].</li>
-        </ul>
-      </article>
+        <article class="card" data-cats="pcb robotique">
+          <div class="card-meta">Projet Majeure</div>
+          <h3>Rover autonome &amp; radiocommande</h3>
+          <p>Conception d'une radiocommande, intégration LiDAR/capteurs et arrêt d'urgence.</p>
+          <ul class="details">
+            <li><strong>Preuve :</strong> [À compléter : schéma bloc, capture PCB].</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Schématique</span>
+            <span class="chip">PCB</span>
+            <span class="chip">Sécurité</span>
+          </div>
+        </article>
 
-      <article class="card" data-cat="exp">
-        <div class="meta">Stage ING3 (5 semaines) — Hors NDA</div>
-        <h3>Würth Elektronik — Intégration &amp; bus</h3>
-        <ul>
-          <li><strong>Contexte :</strong> approche bus CAN, capteurs, électrovannes et logique faisceaux.</li>
-          <li><strong>Limite :</strong> détails internes non publiés par confidentialité.</li>
-        </ul>
-      </article>
-    </div>
+        <article class="card" data-cats="exp pcb">
+          <div class="card-meta">Stage ING3 (5 semaines) • Hors NDA</div>
+          <h3>Würth Elektronik ICS</h3>
+          <p>Analyse d'architecture électrique/électronique, logique bus CAN, capteurs et faisceaux.</p>
+          <ul class="details">
+            <li><strong>Confidentialité :</strong> détails internes et schémas non publiés.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">CAN</span>
+            <span class="chip">Intégration</span>
+            <span class="chip">B2B</span>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <h2>Compétences par usage</h2>
-    <div class="skills">
-      <div class="box"><strong>Microcontrôleurs &amp; bas niveau</strong>C avancé, assembleur, STM32, ESP32, VHDL / FPGA</div>
-      <div class="box"><strong>CAO &amp; électronique</strong>KiCad / Proteus, SolidWorks / Fusion 360, CAN, I2C, SPI, UART</div>
-      <div class="box"><strong>Terrain &amp; outils</strong>Git, oscillo/analyseur logique, [À compléter : atelier / usinage]</div>
-    </div>
+    <section id="competences">
+      <div class="section-head">
+        <h2>Compétences</h2>
+        <p class="section-note">Regroupées par usage concret</p>
+      </div>
+      <div class="grid-3">
+        <div class="info-box">
+          <strong>Microcontrôleurs &amp; bas niveau</strong>
+          <p>C avancé, assembleur, STM32, ESP32, VHDL / FPGA, gestion mémoire et compilation.</p>
+        </div>
+        <div class="info-box">
+          <strong>Électronique &amp; CAO</strong>
+          <p>Schématique et routage PCB, CAN, I2C, SPI, UART, SolidWorks / Fusion 360.</p>
+        </div>
+        <div class="info-box">
+          <strong>Validation &amp; outils</strong>
+          <p>Oscilloscope, analyseur logique, Git, documentation technique, debug sur cible.</p>
+        </div>
+      </div>
+    </section>
 
-    <footer>
-      [À compléter : Ville / Mobilité] • Disponible pour stage ING4 (70–80 jours ouvrés)[cite: 1, 2].
-    </footer>
-  </div>
+    <section id="stage">
+      <div class="section-head">
+        <h2>Cible stage ING4</h2>
+        <p class="section-note">Repères alignés sur le cadre ECE</p>
+      </div>
+      <div class="grid-3">
+        <div class="info-box">
+          <strong>Format &amp; calendrier</strong>
+          <p>70 à 80 jours ouvrés, fenêtre printemps–été 2027 (avant la rentrée ING5).</p>
+        </div>
+        <div class="info-box">
+          <strong>Domaines visés</strong>
+          <p>Dispositifs médicaux, robotique/instrumentation MedTech, ou électronique embarquée.</p>
+        </div>
+        <div class="info-box">
+          <strong>Mobilité</strong>
+          <p>[À compléter : France / Europe / télétravail partiel selon missions].</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="container">
+    <span>[À compléter : Ville] • [email@exemple.fr]</span>
+    <span>Portfolio statique • Aucune donnée confidentielle publiée</span>
+  </footer>
 
   <script>
-    const buttons = document.querySelectorAll('.filter');
+    const filterButtons = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.card');
-    buttons.forEach(btn => {
+
+    filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        cards.forEach(c => {
-          const cats = (c.dataset.cat || '').split(' ');
-          c.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+        const target = btn.dataset.filter;
+
+        filterButtons.forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+
+        cards.forEach((card) => {
+          const cats = (card.dataset.cats || '').split(/\s+/);
+          const show = target === 'all' || cats.includes(target);
+          card.classList.toggle('hidden', !show);
         });
       });
     });
